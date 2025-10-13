@@ -3,8 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour, IPlayerDamageSource
-{
-    [SerializeField] private Bullet _bullet;
+{    
     [SerializeField] private float _fireDelay;
     [SerializeField] private Transform _bulletStart;
     private GenericPool<Bullet> _bulletPool;
@@ -16,9 +15,9 @@ public class Enemy : MonoBehaviour, IPlayerDamageSource
         StartCoroutine(FireCountdown());        
     }
 
-    private void Start()
+    public void SetBulletSpawner(BulletSpawner spawner)
     {
-        _bulletPool = new GenericPool<Bullet>(_bullet);
+        _bulletPool = spawner.GetEnemyBulletSpawner();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

@@ -9,6 +9,7 @@ public class Game : MonoBehaviour
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _restartButton;
     [SerializeField] private PlayerInput _playerInput;
+    [SerializeField] private PauseScreen _pauseScreen;
 
     public bool IsCanPlay { get; private set; } = true;
 
@@ -48,12 +49,12 @@ public class Game : MonoBehaviour
     {
         if (IsCanPlay)
         {
-            Time.timeScale = 0f;
+            _pauseScreen.PauseGame();
             IsCanPlay = false;
         }
         else
         {
-            Time.timeScale = 1f;
+            _pauseScreen.ResumeGame();            
             IsCanPlay = true;
         }
 

@@ -4,7 +4,6 @@ public class EnemySpawnArea : MonoBehaviour
 {
     public Vector3 GetSpawnPosition()
     {
-        float defaultHeightFromCenter = 1f;
         float scaleFactorY;
         float minPositionY;
         float maxPositionY;
@@ -13,8 +12,8 @@ public class EnemySpawnArea : MonoBehaviour
 
         scaleFactorY = transform.localScale.y / 2;
 
-        minPositionY = transform.position.y - defaultHeightFromCenter * scaleFactorY;
-        maxPositionY = transform.position.y + defaultHeightFromCenter * scaleFactorY;
+        minPositionY = transform.position.y - scaleFactorY;
+        maxPositionY = transform.position.y + scaleFactorY;
 
         postitionX = transform.position.x;
         postitionY = Random.Range(minPositionY, maxPositionY);

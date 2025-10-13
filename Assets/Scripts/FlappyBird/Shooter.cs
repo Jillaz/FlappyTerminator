@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Shooter : MonoBehaviour
 {
-    [SerializeField] private Bullet _bullet;
+    [SerializeField] private BulletSpawner _bulletSpawner;
     [SerializeField] private Transform _bulletStart;
     [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private float _defaultFireDelay;
@@ -13,7 +13,7 @@ public class Shooter : MonoBehaviour
     private void Start()
     {
         _playerInput.FirePressed += Fire;
-        _bulletPool = new GenericPool<Bullet>(_bullet);
+        _bulletPool = _bulletSpawner.GetPlayerBulletSpawner();
     }
 
     private void OnDisable()

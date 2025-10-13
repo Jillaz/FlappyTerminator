@@ -3,20 +3,16 @@ using UnityEngine;
 public class PauseScreen : MonoBehaviour
 {
     [SerializeField] private UIBackground _background;
-    [SerializeField] private Game _game;
 
-    private void Start()
+    public void PauseGame()
     {
-        _game.ResumedGame += ResumeGame;
+        Time.timeScale = 0f;
+        _background.gameObject.SetActive(true);
     }
 
-    private void OnDisable()
+    public void ResumeGame()
     {
-        _game.ResumedGame -= ResumeGame;
-    }
-
-    public void ResumeGame(bool value)
-    {
-        _background.gameObject.SetActive(!value);
+        Time.timeScale = 1f;
+        _background.gameObject.SetActive(false);
     }
 }

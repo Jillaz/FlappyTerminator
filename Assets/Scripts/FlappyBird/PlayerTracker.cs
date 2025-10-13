@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FlappyBirdTracker : MonoBehaviour
+public class PlayerTracker : MonoBehaviour
 {
     [SerializeField] private Player _flappyBird;
     [SerializeField] private float _cameraOffset;

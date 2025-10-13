@@ -5,6 +5,7 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [SerializeField] private Enemy _prefab;
+    [SerializeField] private BulletSpawner _bulletSpawner;
     [SerializeField] private EnemySpawnArea _spawnArea;
     [SerializeField] private GenericPool<Enemy> _pool;
     [SerializeField] private float _spawnDelay;
@@ -31,6 +32,7 @@ public class EnemySpawner : MonoBehaviour
     private void Spawn()
     {
         Enemy enemy = _pool.Get();
+        enemy.SetBulletSpawner(_bulletSpawner);
         enemy.Init();
         enemy.transform.position = _spawnArea.GetSpawnPosition();
         enemy.Released += Release;
