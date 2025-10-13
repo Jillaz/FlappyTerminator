@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 
-public class PlayerMover : MonoBehaviour
+public class PlayerJumper : MonoBehaviour
 {
     [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private float _jumpForce;
@@ -39,7 +39,7 @@ public class PlayerMover : MonoBehaviour
 
     private void Jump()
     {
-        _rigidBody.velocity = new Vector2(_speed, _jumpForce);
+        _rigidBody.linearVelocity = new Vector2(_speed, _jumpForce);
         transform.rotation = _maxRotation;
     }
 }
