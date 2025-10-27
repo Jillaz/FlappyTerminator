@@ -6,14 +6,13 @@ public class Shooter : MonoBehaviour
     [SerializeField] private Transform _bulletStart;
     [SerializeField] private PlayerInput _playerInput;
     [SerializeField] private float _defaultFireDelay;
-    private GenericPool<Bullet> _bulletPool;
+    
     private bool _isCanFire = true;
     private float _fireDelay;
 
     private void Start()
     {
         _playerInput.FirePressed += Fire;
-        _bulletPool = _bulletSpawner.GetPlayerBulletSpawner();
     }
 
     private void OnDisable()
@@ -30,7 +29,7 @@ public class Shooter : MonoBehaviour
     {
         if (_isCanFire)
         {
-            Bullet bullet = _bulletPool.Get();
+            Bullet bullet = _bulletSpawner.GetBullet();
             bullet.transform.position = _bulletStart.position;
             bullet.transform.rotation = _bulletStart.rotation;
             bullet.Released += ReleaseBullet;
@@ -41,7 +40,7 @@ public class Shooter : MonoBehaviour
 
     private void ReleaseBullet(Bullet bullet)
     {
-        _bulletPool.Release(bullet);
+        _bulletSpawner.ReleaseBullet(bullet);
         bullet.Released -= ReleaseBullet;
     }
 

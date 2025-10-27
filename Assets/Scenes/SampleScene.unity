@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 43972085}
   - component: {fileID: 43972084}
   m_Layer: 0
-  m_Name: BulletSpawner
+  m_Name: EnemyBulletSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -148,8 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9de0a3a1215a63246b7417e6834d1f9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerBullet: {fileID: -8920037532985936755, guid: 2d9e8655a6c6afa4e93d66d0bfd853a7, type: 3}
-  _enemyBullet: {fileID: 8504228444947539741, guid: bfd7284d7f7775e4eac0e6142fbb2dd8, type: 3}
+  _bullet: {fileID: 3583252283322626836, guid: bfd7284d7f7775e4eac0e6142fbb2dd8, type: 3}
 --- !u!4 &43972085
 Transform:
   m_ObjectHideFlags: 0
@@ -182,7 +181,7 @@ GameObject:
   - component: {fileID: 220122472}
   - component: {fileID: 220122473}
   - component: {fileID: 220122474}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FlappyBird
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -390,7 +389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faccf1d05a1867a4d84efaf60f7efdff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bulletSpawner: {fileID: 43972084}
+  _bulletSpawner: {fileID: 1819854134}
   _bulletStart: {fileID: 220122469}
   _playerInput: {fileID: 220122470}
   _defaultFireDelay: 0.5
@@ -2025,6 +2024,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83f4af66414af354db82cddc1b96d80b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1819854133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1819854135}
+  - component: {fileID: 1819854134}
+  m_Layer: 0
+  m_Name: PlayerBulletSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1819854134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819854133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9de0a3a1215a63246b7417e6834d1f9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bullet: {fileID: -2137765557294886438, guid: 2d9e8655a6c6afa4e93d66d0bfd853a7, type: 3}
+--- !u!4 &1819854135
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819854133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1841234230
 GameObject:
   m_ObjectHideFlags: 0
@@ -2686,3 +2730,4 @@ SceneRoots:
   - {fileID: 436000379}
   - {fileID: 2122619689}
   - {fileID: 43972085}
+  - {fileID: 1819854135}

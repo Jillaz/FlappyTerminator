@@ -5,14 +5,16 @@ public class Player : MonoBehaviour
 {
     public bool IsAlive { get; private set; } = true;
 
+    [SerializeField] private LayerMask _damageSource;
+
     public event Action Defeated;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out IPlayerDamageSource _))
+        if(((1<<collision.gameObject.layer) & _damageSource) != 0)
         {
             Defeat();
-        }
+        }            
     }
 
     private void Defeat()

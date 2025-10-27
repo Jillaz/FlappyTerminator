@@ -1,5 +1,5 @@
 using UnityEngine;
 
-public class VoidZone : MonoBehaviour, IPlayerDamageSource, IEnemyDamageSource
+public class VoidZone : MonoBehaviour
 {
 }

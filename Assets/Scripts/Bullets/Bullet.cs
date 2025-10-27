@@ -4,6 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private float _speed;
+    [SerializeField] private LayerMask _damageSource;
 
     public event Action<Bullet> Released;
 
@@ -14,20 +15,14 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.TryGetComponent(out VoidZone voidZone))
+        if (((1 << collision.gameObject.layer) & _damageSource) != 0)
         {
             Release();
         }
-
-        CollisionCheck(collision);
     }
 
-    protected void Release()
+    private void Release()
     {
         Released?.Invoke(this);
-    }
-
-    protected virtual void CollisionCheck(Collider2D collision)
-    {
     }
 }

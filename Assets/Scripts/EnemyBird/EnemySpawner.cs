@@ -32,8 +32,7 @@ public class EnemySpawner : MonoBehaviour
     private void Spawn()
     {
         Enemy enemy = _pool.Get();
-        enemy.SetBulletSpawner(_bulletSpawner);
-        enemy.Init();
+        enemy.Init(_bulletSpawner);
         enemy.transform.position = _spawnArea.GetSpawnPosition();
         enemy.Released += Release;
     }

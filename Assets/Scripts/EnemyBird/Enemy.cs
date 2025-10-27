@@ -2,27 +2,29 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour, IPlayerDamageSource
-{    
+public class Enemy : MonoBehaviour
+{
     [SerializeField] private float _fireDelay;
     [SerializeField] private Transform _bulletStart;
-    private GenericPool<Bullet> _bulletPool;
+    [SerializeField] private LayerMask _damageSource;
+    private BulletSpawner _spawner;
 
     public event Action<Enemy> Released;
 
-    public void Init()
+    public void Init(BulletSpawner spawner)
     {
-        StartCoroutine(FireCountdown());        
+        StartCoroutine(FireCountdown());
+        _spawner = spawner;
     }
 
-    public void SetBulletSpawner(BulletSpawner spawner)
+    public void Hitted()
     {
-        _bulletPool = spawner.GetEnemyBulletSpawner();
+        Released?.Invoke(this);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {        
-        if(collision.TryGetComponent(out IEnemyDamageSource _))
+    {
+        if (((1 << collision.gameObject.layer) & _damageSource) != 0)
         {
             Released?.Invoke(this);
         }
@@ -41,7 +43,7 @@ public class Enemy : MonoBehaviour, IPlayerDamageSource
 
     private void Fire()
     {
-        Bullet bullet = _bulletPool.Get();
+        Bullet bullet = _spawner.GetBullet();
         bullet.transform.position = _bulletStart.position;
         bullet.transform.rotation = _bulletStart.rotation;
         bullet.Released += ReleaseBullet;
@@ -49,7 +51,7 @@ public class Enemy : MonoBehaviour, IPlayerDamageSource
 
     private void ReleaseBullet(Bullet bullet)
     {
-        _bulletPool.Release(bullet);
+        _spawner.ReleaseBullet(bullet);
         bullet.Released -= ReleaseBullet;
     }
 }
